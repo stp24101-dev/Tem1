@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>บอกไทม์โซน</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="header-row">
+      <h1>เช็คไทม์โซนของคุณ 🌍</h1>
+      <div class="subtitle">ดูเวลาและแปลงไปยังไทม์โซนอื่นอย่างรวดเร็ว</div>
+    </div>
+    <div class="card fade-in">
+      <div class="row">
+        <label>ไทม์โซน:</label>
+        <span id="tz">กำลังตรวจสอบ...</span>
+      </div>
+      <div class="row">
+        <label>เวลาในไทม์โซนนี้:</label>
+        <span id="time">--:--:--</span>
+      </div>
+      <div class="row small">
+        <label>UTC offset:</label>
+        <span id="offset">--</span>
+      </div>
+      <div class="actions">
+        <button id="copyBtn">คัดลอกไทม์โซน</button>
+        <button id="refreshBtn">รีเฟรช</button>
+      </div>
+
+      <hr />
+      <h2 style="margin-top:12px">แปลงเวลา (อิงไทม์โซนหลัก)</h2>
+      <div class="row">
+        <label>ไทม์โซนฐาน:</label>
+        <select id="baseTz"></select>
+      </div>
+      <div class="row">
+        <label>เวลาอ้างอิง (วันที่/เวลา):</label>
+        <input id="baseDateTime" type="datetime-local" aria-label="เวลาอ้างอิง" />
+      </div>
+      <div class="row small">
+        <label>ตัวเลือก:</label>
+        <div>
+          <button id="useNowBtn">ใช้เวลาปัจจุบัน (ตามไทม์โซนฐาน)</button>
+        </div>
+      </div>
+      <div class="row">
+        <label>เพิ่มไทม์โซนเป้าหมาย:</label>
+        <div style="display:flex;gap:8px;width:100%">
+          <select id="targetSelect" style="flex:1"></select>
+          <button id="addTargetBtn">เพิ่ม</button>
+        </div>
+      </div>
+      <ul id="targetsList" class="targets"></ul>
+    </div>
+    <p class="note">เปิดหน้าในเบราว์เซอร์เพื่อดูเวลาแบบเรียลไทม์</p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
